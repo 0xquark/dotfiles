@@ -95,10 +95,11 @@
               {
                 imports = [
                   ./home # the desktop and apps
-                  ./wallace # Joi, the other characters, and dictation
+                  ./wallace # Joi, the other characters, dictation, and the notetaker
                 ];
                 # Joi's battery tool switches the charge limit with the bar's script
                 wallace.joi.chargeLimitCommand = "${import ./home/charge-limit.nix { inherit pkgs; }}";
+                wallace.notes.dir = "/home/drquark/oasis/vault/2026/Meetings";
               };
           }
         ];
