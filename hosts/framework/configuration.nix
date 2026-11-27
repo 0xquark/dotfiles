@@ -58,7 +58,10 @@
   security.pki.certificateFiles = [ ./certs/cern-root-ca-2.crt ];
 
   # ── Language and time: English, French formats ────
-  time.timeZone = "Europe/Paris";
+  # Clock syncs over NTP (timesyncd). The time zone follows location through geoclue,
+  # so it updates when travelling.
+  services.timesyncd.enable = true;
+  services.automatic-timezoned.enable = true;
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "fr_FR.UTF-8";
