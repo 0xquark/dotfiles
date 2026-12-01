@@ -171,7 +171,7 @@ in
   # ── Other Applications ───────────────
   home.packages = with pkgs; [
     discord
-    zoom-us
+    unstable.zoom-us # stable lags behind; Zoom drops old clients
     obsidian
     element-desktop
     eduvpn-client # CERN VPN; connections live in NetworkManager
