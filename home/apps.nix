@@ -203,5 +203,6 @@ in
     kdePackages.okular
     kdePackages.ark
     kdePackages.kate
+    kdePackages.krdc # RDP into the KEcolab, through the `ssh kecolab-rdp` tunnel
   ];
 }

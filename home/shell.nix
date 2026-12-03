@@ -31,6 +31,27 @@
         IdentityFile = "~/.ssh/id_ed25519_kde";
       };
 
+      # KEcolab, reached through the raspi jump host
+      "kecolab-pi" = {
+        HostName = "212.121.157.20";
+        User = "karan";
+        IdentityFile = "~/.ssh/id_ed25519_kde";
+      };
+      "kecolab" = {
+        HostName = "192.168.170.23";
+        User = "kecolab";
+        IdentityFile = "~/.ssh/id_ed25519_kde";
+        ProxyJump = "kecolab-pi";
+      };
+      # Tunnel for RDP: run `ssh -N kecolab-rdp`, then point krdc at 127.0.0.1:13389
+      "kecolab-rdp" = {
+        HostName = "212.121.157.20";
+        User = "karan";
+        IdentityFile = "~/.ssh/id_ed25519_kde";
+        LocalForward = "13389 192.168.170.23:3389";
+        ExitOnForwardFailure = true; # stop with an error if 13389 is already taken
+      };
+
       # ── CERN ───────────────────────────────────
       "gitlab.cern.ch" = {
         User = "git";
